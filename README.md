@@ -1,6 +1,4 @@
-# Casual User
-
-<img align="right" src="docs/avatar.jpg" width="96" alt="Skeptical cartoon face in a dark hoodie">
+![Casual User (@casuallyregistered), with the hoodie mascot at an orange laptop](profile-banner.png)
 
 Just another account on the internet.
 
