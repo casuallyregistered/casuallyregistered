@@ -1,0 +1,25 @@
+# Casual User
+
+<img src="docs/avatar.jpg" width="120" alt="Skeptical cartoon face in a dark hoodie">
+
+Just another account on the internet.
+
+[Website](https://casuallyregistered.github.io/casuallyregistered/) · [Instagram](https://www.instagram.com/casuallyregistered/) · [Reddit](https://www.reddit.com/user/casuallyregistered/) · Discord: `casuallyregistered`
+
+## About this account
+
+A place for small software experiments and notes on how things work.
+
+## What I explore
+
+- **Terminal tools** · Making repetitive tasks easier to run and repeat.
+- **Web internals** · Following a request from the browser to the server and back.
+- **Media utilities** · Working with image formats, audio files, and metadata.
+
+## Toolkit
+
+Python and shell scripts for quick experiments, HTML and CSS for small sites, and Git to keep track of changes.
+
+## How I work
+
+Start with one task. Try it with real files. Write down how to run it and where it breaks.
