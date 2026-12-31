@@ -1,4 +1,4 @@
-![Casual User (@casuallyregistered), with the hoodie mascot at an orange laptop](profile-banner.png)
+![Casual User (@casuallyregistered), with the hoodie mascot at an orange laptop](assets/github-profile-banner.png)
 
 Just another account on the internet.
 

@@ -8,20 +8,32 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;family=Manrope:wght@400&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+  <div class="site-bar">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top">Casual User</a>
+      <div class="menu">
+        <a href="#explore">Explore</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </div>
   <main class="page">
     <header class="hero">
       <div>
         <p class="handle">@casuallyregistered</p>
         <h1>Small tools.<br>Good questions.</h1>
         <p class="tagline">Casual User explores terminal tools, browser internals, and media utilities.</p>
-        <nav aria-label="Profiles">
+        <nav class="profile-links" aria-label="Profiles">
           <a href="https://github.com/casuallyregistered">GitHub</a>
           <a href="https://www.instagram.com/casuallyregistered/">Instagram</a>
           <a href="https://www.reddit.com/user/casuallyregistered/">Reddit</a>
         </nav>
+        <a class="scroll-link" href="#explore">↓ Explore the workshop</a>
       </div>
-    <figure class="portrait"><img src="avatar.jpg" width="280" height="280" alt="Skeptical cartoon face in a dark hoodie"></figure></header>
+      <figure class="portrait"><img src="assets/casual-user-portrait.jpg" width="280" height="280" alt="Skeptical cartoon face in a dark hoodie"></figure>
+    </header>
     <section aria-labelledby="explore">
       <h2 id="explore">What I explore</h2>
       <div class="cards">
@@ -30,7 +42,30 @@
         <article><h3>Media utilities</h3><p>Working with image formats, audio files, and metadata.</p></article>
       </div>
     </section>
-    <div class="notes">
+    <section id="workshop" class="workshop" aria-labelledby="workshop-title">
+      <header class="section-heading workshop-intro">
+        <div>
+          <h2 id="workshop-title">Casual Workshop</h2>
+          <p>A Discord space to share small builds, ask for a hand, and see what others are making.</p>
+        </div>
+        <figure class="workshop-banner">
+          <img src="assets/mascot-at-laptop.webp" width="720" height="534" loading="lazy" alt="Casual User resting their cheek on one hand beside an orange laptop">
+          <span class="float-tile browser-tile" aria-hidden="true"><span></span></span>
+          <span class="float-tile audio-tile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </figure>
+      </header>
+      <div class="mascot-grid">
+        <article class="mascot">
+          <img src="assets/casual-workshop-avatar.webp" width="384" height="384" loading="lazy" alt="Casual User in a charcoal hoodie">
+          <div><h3>Casual User</h3><p>The workshop mascot.</p></div>
+        </article>
+        <article class="mascot">
+          <img src="assets/benchmate-avatar.webp" width="384" height="384" loading="lazy" alt="Benchmate in a hood with a pencil and wrench patch">
+          <div><h3>Benchmate</h3><p>The workshop bot, in development.</p></div>
+        </article>
+      </div>
+    </section>
+    <div class="notes" id="about">
       <section>
         <h2>Toolkit</h2>
         <p>Python and shell scripts for quick experiments, HTML and CSS for small sites, and Git to keep track of changes.</p>
