@@ -1,10 +1,10 @@
 # Casual User
 
-<img src="docs/avatar.jpg" width="120" alt="Skeptical cartoon face in a dark hoodie">
+<img align="right" src="docs/avatar.jpg" width="96" alt="Skeptical cartoon face in a dark hoodie">
 
 Just another account on the internet.
 
-[Website](https://casuallyregistered.github.io/casuallyregistered/) · [Instagram](https://www.instagram.com/casuallyregistered/) · [Reddit](https://www.reddit.com/user/casuallyregistered/) · Discord: `casuallyregistered`
+[Website](https://casuallyregistered.github.io/casuallyregistered/) · [Instagram](https://www.instagram.com/casuallyregistered/) · [Reddit](https://www.reddit.com/user/casuallyregistered/)
 
 ## About this account
 
@@ -23,3 +23,7 @@ Python and shell scripts for quick experiments, HTML and CSS for small sites, an
 ## How I work
 
 Start with one task. Try it with real files. Write down how to run it and where it breaks.
+
+## Elsewhere
+
+Find me on Discord as `casuallyregistered`.
