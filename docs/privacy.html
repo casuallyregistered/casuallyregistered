@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for Casual Workshop applications — including CasuallyStored (desktop app &amp; browser extension), Benchmate, and casuallyregistered websites.">
+  <title>Privacy Policy · Casual Workshop</title>
+  <link rel="icon" type="image/jpeg" href="assets/casual-user-portrait.jpg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;family=Manrope:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <div class="site-bar">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="index.html">
+        <img src="assets/casual-user-portrait.jpg" alt="" width="28" height="28">
+        <span>Casual User</span>
+      </a>
+      <div class="nav-right">
+        <div class="menu">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="blog.html">Notes</a>
+          <a href="workshop.html">Workshop</a>
+        </div>
+        <button type="button" class="search-trigger" data-open-search aria-label="Search site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span>
+          <kbd>/</kbd>
+        </button>
+      </div>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </div>
+
+  <main class="page">
+    <header class="page-hero sage" data-reveal>
+      <div>
+        <span class="eyebrow">Effective January 1, 2027</span>
+        <h1>Privacy Policy</h1>
+        <p class="tagline">Clear, plain-language privacy terms for Casual Workshop apps — including CasuallyStored, Benchmate, and our GitHub Pages websites.</p>
+      </div>
+      <figure class="page-hero-art">
+        <img src="assets/mascot-security.webp" alt="Casual User beside clean privacy toggles">
+      </figure>
+    </header>
+
+    <section class="section-block" data-reveal>
+      <div class="legal-summary-strip">
+        <div class="legal-chip"><strong>Zero</strong><span>Cloud accounts</span></div>
+        <div class="legal-chip"><strong>Zero</strong><span>Telemetry or ads</span></div>
+        <div class="legal-chip"><strong>100%</strong><span>Local SQLite storage</span></div>
+        <div class="legal-chip"><strong>k-Anon</strong><span>Optional HIBP checks</span></div>
+      </div>
+
+      <article class="legal-prose">
+        <p class="legal-intro">
+          This Privacy Policy describes how <strong>Casual User</strong> (<code>@casuallyregistered</code>) and <strong>Casual Workshop</strong> handle information across our software applications and static websites, including <strong>CasuallyStored</strong> (Windows desktop app, local web studio, and Chromium browser extension) and <strong>Benchmate</strong> (Discord bot and localhost studio dashboard).
+        </p>
+
+        <h2>1. Information We Collect</h2>
+        <p><strong>We do not collect, transmit, store, sell, or share your personal data on any server operated by us.</strong></p>
+        <ul>
+          <li><strong>No accounts or registration:</strong> Our apps do not require an email, phone number, or cloud login.</li>
+          <li><strong>No analytics or tracking:</strong> We do not embed advertising SDKs, analytics trackers, fingerprinting scripts, or behavioral telemetry inside our desktop apps, browser extension, or websites.</li>
+          <li><strong>Local-only vault data:</strong> Entries you store in CasuallyStored (usernames, passwords, notes, payment cards, TOTP secrets, and passkeys) stay strictly on your own device, encrypted with salted <code>scrypt</code> + <code>AES-256-GCM</code> inside a local SQLite database.</li>
+        </ul>
+
+        <h2>2. How Data Is Stored &amp; Protected</h2>
+        <ul>
+          <li><strong>Encryption at rest:</strong> CasuallyStored protects every entry with a unique 96-bit nonce and item-bound AAD. Your master passphrase is never saved to disk.</li>
+          <li><strong>In-memory protection:</strong> Locking the vault (manually or via inactivity auto-lock) clears the decrypted encryption key and cached breach-scan results from memory.</li>
+          <li><strong>Localhost binding:</strong> Both CasuallyStored (<code>127.0.0.1:8775</code>) and Benchmate (<code>127.0.0.1:8765</code>) bind strictly to your loopback address and require per-session CSRF headers.</li>
+          <li><strong>Encrypted backups:</strong> Optional <code>.cstore</code> backup archives stay in your local <code>backups/</code> folder and remain encrypted with your chosen backup passphrase.</li>
+        </ul>
+
+        <h2>3. Optional External Network Requests</h2>
+        <p>Our applications operate offline by default. Outgoing requests occur only in the following explicit cases:</p>
+        <ul>
+          <li><strong>Have I Been Pwned (HIBP) leak checks:</strong> Only triggered when you manually click <em>Check Leaked Passwords</em> or <em>Check Leak</em>. Uses HIBP's k-Anonymity API — only the first <strong>5 characters of the SHA-1 hash</strong> leave your device. Your plaintext password and full hash are never sent.</li>
+          <li><strong>Benchmate Discord connection:</strong> When you configure a Discord bot token, Benchmate connects to Discord's official API solely to perform the commands and moderation actions you enable for your server.</li>
+          <li><strong>Static website hosting:</strong> These documentation sites are hosted on GitHub Pages and load web fonts from Google Fonts. Standard HTTP server logs may be handled by those providers under their respective privacy policies.</li>
+        </ul>
+
+        <h2>4. Browser Extension Data Handling</h2>
+        <p>If you install the optional CasuallyStored Chromium extension (Chrome, Edge, Brave), it communicates exclusively with your locally running CasuallyStored service on <code>127.0.0.1:8775</code>.</p>
+        <ul>
+          <li>Site URL matching is used strictly to suggest saved logins and passkeys for the active tab.</li>
+          <li>No browsing history, page content, or form inputs are sent to remote servers or stored outside your local encrypted vault.</li>
+          <li>We comply with limited-use principles: extension data is used solely to provide password management and autofill functionality.</li>
+        </ul>
+
+        <h2>5. Data Retention &amp; Deletion</h2>
+        <p>Because all application data lives on your own device, you retain complete control at all times:</p>
+        <ul>
+          <li>You can delete individual entries directly inside the app.</li>
+          <li>Deleting the local <code>data/</code> and <code>backups/</code> folders permanently removes all stored vault records, logs, and local settings.</li>
+          <li>Uninstalling the app or removing the browser extension deletes its local state.</li>
+        </ul>
+
+        <h2>6. Children's Privacy</h2>
+        <p>Our applications and websites are general-purpose utility tools and do not knowingly collect personal information from children under 13 (or the equivalent minimum age in your jurisdiction).</p>
+
+        <h2>7. Changes to This Policy</h2>
+        <p>If our software introduces a new feature that affects how data is handled, we will update this page and revise the effective date above before publishing that release.</p>
+
+        <h2>8. Contact</h2>
+        <p>If you have questions, privacy concerns, or store-review inquiries about any Casual Workshop application, please reach out via:</p>
+        <ul>
+          <li><strong>GitHub:</strong> <a class="inline-link" href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">github.com/casuallyregistered</a></li>
+          <li><strong>Discord:</strong> <code>casuallyregistered</code></li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>
+      <span>Discord <code>casuallyregistered</code></span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Notes</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Back to top">↑ Top</button>
+
+  <dialog class="editorial-modal search-modal" id="search-dialog" aria-label="Quick search">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="global-search-input" placeholder="Search notes, projects, and pages…" autocomplete="off">
+      <form method="dialog"><button class="pill-btn" type="submit">Esc</button></form>
+    </div>
+    <ul class="search-results" id="global-search-results"></ul>
+  </dialog>
+
+  <script src="site.js"></script>
+</body>
+</html>
