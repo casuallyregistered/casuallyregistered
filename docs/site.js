@@ -7,17 +7,37 @@ const WORKSHOP_NOTES = [
     category: "Security",
     date: "Jan 2027",
     readTime: "4 min read",
-    banner: "assets/casuallystored-project-banner.png",
+    thumb: "assets/note-security-thumb.png",
+    cover: "assets/casuallystored-project-banner.png",
     excerpt: "How CasuallyStored encrypts every entry with scrypt + AES-256-GCM, offline RFC 6238 2FA, and private HIBP k-Anonymity checks.",
+    links: {
+      heading: "CasuallyStored · Local Encrypted Vault",
+      sub: "Self-hosted on 127.0.0.1:8775 with zero cloud sync.",
+      site: "https://casuallyregistered.github.io/casuallystored/",
+      repo: "https://github.com/casuallyregistered/casuallystored",
+    },
     body: `
-      <p>Cloud password managers are convenient, but for day-to-day local work I wanted a calm vault that runs right on <code>127.0.0.1:8775</code> with zero external accounts or telemetry.</p>
-      <h4>Envelope encryption in SQLite WAL</h4>
-      <p>CasuallyStored generates a random 256-bit Data Encryption Key (DEK) and wraps it using a salted <code>scrypt</code> Key Encryption Key (<code>N=32768, r=8, p=1</code>). Rotating your master passphrase only re-wraps the DEK — every vault item stays encrypted individually with a unique 96-bit nonce and item-bound AAD.</p>
+      <p>Cloud password managers are convenient, but for everyday local work I wanted a calm vault that runs strictly on <code>127.0.0.1:8775</code> with zero external accounts, zero telemetry, and nothing written to disk in plaintext.</p>
+      <h4>Why envelope encryption?</h4>
+      <p>CasuallyStored separates your master passphrase from the key that encrypts your entries. At vault initialization, it generates a random 256-bit Data Encryption Key (DEK) and wraps it with a salted <code>scrypt</code> Key Encryption Key (<code>N=32768, r=8, p=1</code>).</p>
       <pre><code>Master Passphrase → scrypt KEK → wraps 256-bit DEK
-DEK → AES-256-GCM (unique nonce + item AAD) → SQLite WAL</code></pre>
-      <h4>Private leak checks &amp; in-memory Guard Wall</h4>
-      <p>Weak, reused, stale, and HTTP checks run purely in memory. On-demand Have I Been Pwned checks use k-Anonymity — only the first 5 SHA-1 prefix characters ever leave the machine. When the vault locks, key material and cached breach alerts are cleared from memory immediately.</p>
-      <p>Check out the <a href="https://casuallyregistered.github.io/casuallystored/" target="_blank" rel="noopener noreferrer">live showcase</a> or browse the <a href="https://github.com/casuallyregistered/casuallystored" target="_blank" rel="noopener noreferrer">source on GitHub</a>.</p>
+DEK → AES-256-GCM (unique 96-bit nonce + item AAD) → SQLite WAL</code></pre>
+      <p>Each login, API token, card, note, and TOTP secret is encrypted individually with its own nonce and item-bound Associated Authenticated Data (AAD), so swapping ciphertext rows between entries fails authentication immediately. Rotating your master passphrase only re-wraps the DEK.</p>
+      <h4>Core modules inside the vault studio</h4>
+      <ul>
+        <li><code>crypto.py</code> — scrypt KDF, AES-256-GCM envelope encryption, key zeroing on lock.</li>
+        <li><code>totp.py</code> — offline RFC 6238 2FA code generator and <code>otpauth://</code> URI parser.</li>
+        <li><code>generator.py</code> — CSPRNG passwords, passphrases, PINs, tokens, and entropy scoring.</li>
+        <li><code>audit.py</code> &amp; <code>breach.py</code> — in-memory hygiene audit plus on-demand Have I Been Pwned k-Anonymity scans.</li>
+        <li><code>guard_wall.py</code> — inactivity auto-lock timer, exponential unlock backoff, and CSRF token guard.</li>
+        <li><code>vault.py</code> — SQLite WAL repository, Chrome/Bitwarden CSV importer, and standalone encrypted <code>.cstore</code> backups.</li>
+      </ul>
+      <h4>Private breach checks without exposing passwords</h4>
+      <p>When you click <strong>Check Leaked Passwords</strong>, only the first 5 characters of each password's SHA-1 hash leave your machine. The full hash suffix comparison happens locally in memory, and the latest breach report stays strictly in unlocked server memory — cleared automatically the moment your vault locks.</p>
+      <h4>Running it locally</h4>
+      <pre><code>pip install -r requirements.txt
+python main.py</code></pre>
+      <p>On Windows, double-click <code>run-casuallystored.bat</code> and open <code>http://127.0.0.1:8775</code>.</p>
     `,
   },
   {
@@ -25,17 +45,33 @@ DEK → AES-256-GCM (unique nonce + item AAD) → SQLite WAL</code></pre>
     title: "Sharing one SQLite database between a Discord bot and a local dashboard",
     category: "Discord",
     date: "Jan 2027",
-    readTime: "3 min read",
-    banner: "assets/benchmate-project-banner.png",
+    readTime: "4 min read",
+    thumb: "assets/note-discord-thumb.png",
+    cover: "assets/benchmate-project-banner.png",
     excerpt: "How Benchmate keeps slash commands and browser settings in sync using SQLite WAL mode and one service layer.",
+    links: {
+      heading: "Benchmate · Casual Workshop Bot",
+      sub: "Discord bot + localhost studio dashboard at 127.0.0.1:8765.",
+      site: "https://casuallyregistered.github.io/benchmate/",
+      repo: "https://github.com/casuallyregistered/benchmate",
+    },
     body: `
-      <p>When a Discord bot has both slash commands and a browser dashboard, the fastest way to create subtle bugs is letting each interface write its own config format.</p>
+      <p>When a Discord bot has both slash commands and a browser dashboard, the fastest way to create subtle bugs is letting each interface write its own JSON config file. Changes made in the browser drift out of sync with commands run in Discord.</p>
       <h4>One service layer, one SQLite file</h4>
-      <p>Benchmate puts every setting, moderation case, embed template, and staged media draft in a single SQLite file running in <code>WAL</code> (Write-Ahead Logging) mode behind a thread-safe repository. Both the Discord slash commands and the local <code>aiohttp</code> server call the exact same Python service methods.</p>
+      <p>Benchmate puts every setting, moderation case, embed template, voice level record, and staged media draft in a single SQLite file running in <code>WAL</code> (Write-Ahead Logging) mode behind a shared Python repository.</p>
       <pre><code>PRAGMA journal_mode=WAL;
 PRAGMA foreign_keys=ON;</code></pre>
-      <h4>Why local-first works for small servers</h4>
-      <p>Binding the dashboard strictly to <code>127.0.0.1:8765</code> with a per-session CSRF token means zero exposed ports, zero monthly hosting bills, and instant online backups via SQLite’s built-in backup API.</p>
+      <p>Both the <code>discord.py</code> slash commands and the local <code>aiohttp</code> server call the exact same service methods, so toggling AutoMod or editing a welcome embed in the browser updates the bot immediately.</p>
+      <h4>What runs inside the dashboard</h4>
+      <ul>
+        <li><strong>Guided Setup Wizard</strong> — one-click Recommended or Light presets for Casual Workshop servers.</li>
+        <li><strong>Security &amp; AutoMod</strong> — Anti-Nuke, whitelists, button verification, warnings, and case history.</li>
+        <li><strong>Embed &amp; Welcome Studio</strong> — live preview with template variables and dual clean/text banners.</li>
+        <li><strong>Media Desk</strong> — stage up to 10 files per drop with clean previews and consistent formatting.</li>
+        <li><strong>SQLite Backups</strong> — safe snapshots of channels, roles, and server settings using SQLite's online backup API.</li>
+      </ul>
+      <h4>Why localhost works well for small servers</h4>
+      <p>Binding the dashboard strictly to <code>127.0.0.1:8765</code> with per-session CSRF headers means zero exposed ports, zero OAuth plumbing, zero monthly hosting fees, and instant local backups inside your own folder.</p>
     `,
   },
   {
@@ -43,15 +79,27 @@ PRAGMA foreign_keys=ON;</code></pre>
     title: "Why localhost dashboards beat cloud panels for small communities",
     category: "Web",
     date: "Jan 2027",
-    readTime: "2 min read",
-    banner: "assets/security-banner.png",
+    readTime: "3 min read",
+    thumb: "assets/security-banner.png",
+    cover: "assets/security-banner.png",
     excerpt: "Skip OAuth headaches and third-party tracking when you are the only person administering a workshop server.",
+    links: {
+      heading: "Casual Workshop Projects",
+      sub: "Both Benchmate and CasuallyStored run locally on 127.0.0.1.",
+      site: "projects.html",
+      repo: "https://github.com/casuallyregistered",
+    },
     body: `
-      <p>Most Discord bot dashboards assume you are managing ten thousand servers at once — OAuth redirects, cookie banners, paid tiers, and remote databases you cannot inspect.</p>
+      <p>Most Discord bot dashboards and password tools assume you are operating SaaS at massive scale — OAuth redirects, cookie banners, paid tiers, remote databases, and opaque cloud logs you cannot inspect.</p>
       <h4>Keep the loop tight</h4>
-      <p>For a focused community, a localhost studio running alongside the bot starts in under two seconds, stores every backup directly in your own folder, and never ships your member IDs or logs to someone else’s server.</p>
-      <h4>Follow the request end to end</h4>
-      <p>You can open browser DevTools, watch a <code>POST /api/security</code> call leave the page with its <code>X-Benchmate-CSRF</code> header, and trace the exact line of Python that writes to SQLite and updates Discord.</p>
+      <p>For a personal vault or a focused workshop server, a localhost studio starts in under two seconds, stores every backup directly in your own folder, and never ships your passwords, member IDs, or audit logs to someone else's server.</p>
+      <h4>Follow every request end to end</h4>
+      <p>You can open browser DevTools, watch a <code>POST</code> call leave the page with its per-session CSRF header (<code>X-Benchmate-CSRF</code> or <code>X-CasuallyStored-CSRF</code>), and trace the exact line of Python that writes to SQLite.</p>
+      <ul>
+        <li>Strict <code>127.0.0.1</code> loopback binding prevents accidental LAN exposure.</li>
+        <li><code>Cache-Control: no-store</code> ensures sensitive responses are never cached to disk by the browser.</li>
+        <li>Zero external analytics scripts or runtime database dependencies.</li>
+      </ul>
     `,
   },
   {
@@ -60,16 +108,18 @@ PRAGMA foreign_keys=ON;</code></pre>
     category: "Media",
     date: "Jan 2027",
     readTime: "3 min read",
-    banner: "assets/embeds-banner.png",
+    thumb: "assets/embeds-banner.png",
+    cover: "assets/embeds-banner.png",
     excerpt: "Keeping custom Discord embed banners crisp at 883×298 and 512×512 with flood-fill cutouts and 2× supersampling.",
     body: `
-      <p>Discord crops and compresses embed images aggressively if aspect ratios vary wildly from card to card. Standardizing every banner to a clean <code>3:1</code> ratio keeps mobile and desktop previews balanced.</p>
+      <p>Discord crops and compresses embed images aggressively if aspect ratios vary wildly from card to card. Standardizing every banner to a clean <code>3:1</code> ratio keeps mobile and desktop previews balanced and predictable.</p>
       <h4>2× supersampling for clean curves</h4>
       <p>When drawing rounded arches, pill badges, and strokes programmatically with Pillow, rendering at <code>2×</code> resolution and downsampling with <code>Image.Resampling.LANCZOS</code> removes jagged edges completely.</p>
-      <pre><code>canvas = Image.new("RGBA", (2172 * 2, 724 * 2), bg)
-# draw vector shapes and composite transparent mascot
-final = canvas.convert("RGB").resize((2172, 724), Image.Resampling.LANCZOS)</code></pre>
-      <p>Keeping both a clean no-text variant and a bold-text variant lets every embed match the tone of its channel.</p>
+      <pre><code>canvas = Image.new("RGBA", (1280 * 2, 640 * 2), bg)
+# draw vector shapes, real variable fonts, and composite transparent mascot
+final = canvas.convert("RGB").resize((1280, 640), Image.Resampling.LANCZOS)</code></pre>
+      <h4>No-text thumbnails vs. hero banners</h4>
+      <p>Small cards look far calmer without shrunk-down titles inside the image. Keeping a clean <strong>no-text</strong> variant for small thumbnails and reserving full typography for large article headers and GitHub social previews makes the whole site read cleaner at every screen size.</p>
     `,
   },
   {
@@ -78,14 +128,20 @@ final = canvas.convert("RGB").resize((2172, 724), Image.Resampling.LANCZOS)</cod
     category: "Terminal",
     date: "Dec 2026",
     readTime: "2 min read",
-    banner: "assets/welcome-wave-banner.png",
+    thumb: "assets/welcome-wave-banner.png",
+    cover: "assets/welcome-wave-banner.png",
     excerpt: "Pass a Discord bot token into a child process in memory so it never lands in .env or Git history.",
     body: `
-      <p>The easiest mistake when publishing a small bot on GitHub is leaving a real token inside <code>.env</code> or a shell script.</p>
+      <p>The easiest mistake when publishing a small bot or utility on GitHub is leaving a real token inside <code>.env</code>, a scratch folder, or a shell script.</p>
       <h4>Masked input, memory only</h4>
-      <p>Instead of writing the token to disk, prompt once with <code>Read-Host -AsSecureString</code>, assign it to the process environment for the current session only, and double-check <code>.gitignore</code> before every first push.</p>
+      <p>Instead of writing the token to disk, prompt once with <code>Read-Host -AsSecureString</code>, assign it to the process environment for the current run only, and double-check <code>.gitignore</code> before every first push.</p>
       <pre><code>$sec = Read-Host "Discord bot token" -AsSecureString
-# Convert in memory for this run only — never saved to disk</code></pre>
+# Convert in memory for this session only — never written to disk</code></pre>
+      <ul>
+        <li>Always ignore <code>.env</code>, <code>data/</code>, <code>backups/</code>, <code>*.db*</code>, and <code>*.cstore</code> in <code>.gitignore</code>.</li>
+        <li>Inspect <code>git status --short</code> before every initial commit.</li>
+        <li>Keep local experiments and test artifacts out of public repos unless meant for contributors.</li>
+      </ul>
     `,
   },
 ];
@@ -192,12 +248,12 @@ const SEARCH_INDEX = [
     }
   });
 
-  // 4. Home Page: Populate Top 3 Recent Notes
+  // 4. Home Page: Populate Top 3 Recent Notes (using clean no-text thumbnails!)
   const homeNotes = document.getElementById("home-recent-notes");
   if (homeNotes) {
     homeNotes.innerHTML = WORKSHOP_NOTES.slice(0, 3).map((n) => `
       <a class="note-card" href="blog.html#${n.slug}">
-        <img class="note-card-thumb" src="${n.banner}" alt="" loading="lazy" />
+        <img class="note-card-thumb" src="${n.thumb || n.cover}" alt="" loading="lazy" />
         <div class="note-meta"><span class="note-cat">${n.category}</span><span>${n.date} · ${n.readTime}</span></div>
         <h3>${n.title}</h3>
         <p>${n.excerpt}</p>
@@ -234,23 +290,72 @@ const SEARCH_INDEX = [
     if (projSearch) projSearch.oninput = filterProjects;
   }
 
-  // 6. Blog / Notes Page: Render Grid, Filter, Search & Reader Modal
+  // 6. Blog / Notes Page: Render Grid, Filter, Search & Full-Page Article Reader
   const blogGrid = document.getElementById("blog-notes-grid");
-  const readerDialog = document.getElementById("note-reader-dialog");
-  if (blogGrid) {
+  const listView = document.getElementById("blog-list-view");
+  const articleView = document.getElementById("note-article-view");
+  if (blogGrid && listView && articleView) {
     let activeBlogCat = "all";
     const blogSearch = document.getElementById("blog-search");
+    const backBtn = document.getElementById("btn-back-to-notes");
+    const baseTitle = document.title;
 
-    function openNote(slug) {
-      const note = WORKSHOP_NOTES.find((n) => n.slug === slug);
-      if (!note || !readerDialog) return;
-      document.getElementById("reader-meta").textContent = `${note.category} · ${note.date} · ${note.readTime}`;
-      document.getElementById("reader-title").textContent = note.title;
-      const cover = document.getElementById("reader-cover");
-      if (cover) { cover.src = note.banner; cover.alt = note.title; }
-      document.getElementById("reader-content").innerHTML = note.body;
-      history.replaceState(null, "", `#${note.slug}`);
-      if (!readerDialog.open) readerDialog.showModal();
+    function showListView(push = true) {
+      articleView.hidden = true;
+      listView.hidden = false;
+      document.title = baseTitle;
+      if (push && location.hash) history.pushState(null, "", location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function openNote(slug, push = true) {
+      const idx = WORKSHOP_NOTES.findIndex((n) => n.slug === slug);
+      if (idx === -1) return;
+      const note = WORKSHOP_NOTES[idx];
+      document.getElementById("article-meta").textContent = `${note.category} · ${note.date} · ${note.readTime}`;
+      document.getElementById("article-title").textContent = note.title;
+      document.getElementById("article-excerpt").textContent = note.excerpt;
+      const cover = document.getElementById("article-cover");
+      if (cover) { cover.src = note.cover || note.thumb; cover.alt = note.title; }
+      document.getElementById("article-content").innerHTML = note.body;
+
+      const linksCard = document.getElementById("article-links-card");
+      if (linksCard) {
+        if (note.links) {
+          linksCard.hidden = false;
+          const siteExt = note.links.site.startsWith("http") ? ` target="_blank" rel="noopener noreferrer"` : "";
+          linksCard.innerHTML = `
+            <div>
+              <strong>${note.links.heading}</strong>
+              <small>${note.links.sub}</small>
+            </div>
+            <div class="article-links-actions">
+              <a class="pill-btn primary" href="${note.links.site}"${siteExt}>Open site ↗</a>
+              <a class="pill-btn" href="${note.links.repo}" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+            </div>
+          `;
+        } else {
+          linksCard.hidden = true;
+        }
+      }
+
+      const nav = document.getElementById("article-nav");
+      if (nav) {
+        const prev = WORKSHOP_NOTES[idx - 1];
+        const next = WORKSHOP_NOTES[idx + 1];
+        nav.innerHTML = `
+          ${prev ? `<a class="article-nav-card" href="#${prev.slug}"><span>← Previous note</span><strong>${prev.title}</strong></a>` : `<div></div>`}
+          ${next ? `<a class="article-nav-card is-next" href="#${next.slug}"><span>Next note →</span><strong>${next.title}</strong></a>` : `<div></div>`}
+        `;
+      }
+
+      listView.hidden = true;
+      articleView.hidden = false;
+      document.title = `${note.title} · Casual User`;
+      if (push && location.hash !== `#${note.slug}`) {
+        history.pushState(null, "", `#${note.slug}`);
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function renderBlog() {
@@ -265,16 +370,19 @@ const SEARCH_INDEX = [
         return;
       }
       blogGrid.innerHTML = filtered.map((n) => `
-        <button type="button" class="note-card" data-open-note="${n.slug}">
-          <img class="note-card-thumb" src="${n.banner}" alt="" loading="lazy" />
+        <a class="note-card" href="#${n.slug}" data-open-note="${n.slug}">
+          <img class="note-card-thumb" src="${n.thumb || n.cover}" alt="" loading="lazy" />
           <div class="note-meta"><span class="note-cat">${n.category}</span><span>${n.date} · ${n.readTime}</span></div>
           <h3>${n.title}</h3>
           <p>${n.excerpt}</p>
           <span class="note-read">Read note →</span>
-        </button>
+        </a>
       `).join("");
-      blogGrid.querySelectorAll("[data-open-note]").forEach((btn) => {
-        btn.onclick = () => openNote(btn.dataset.openNote);
+      blogGrid.querySelectorAll("[data-open-note]").forEach((a) => {
+        a.onclick = (e) => {
+          e.preventDefault();
+          openNote(a.dataset.openNote, true);
+        };
       });
     }
 
@@ -286,19 +394,19 @@ const SEARCH_INDEX = [
       };
     });
     if (blogSearch) blogSearch.oninput = renderBlog;
-    if (readerDialog) {
-      readerDialog.addEventListener("click", (e) => {
-        if (e.target === readerDialog) readerDialog.close();
-      });
-    }
+    if (backBtn) backBtn.onclick = () => showListView(true);
 
     renderBlog();
     const handleBlogHash = () => {
       const hash = location.hash.replace(/^#/, "");
-      if (!hash) return;
+      if (!hash) {
+        showListView(false);
+        return;
+      }
       if (WORKSHOP_NOTES.some((n) => n.slug === hash)) {
-        openNote(hash);
-      } else if (["terminal", "web", "media", "discord"].includes(hash.toLowerCase())) {
+        openNote(hash, false);
+      } else if (["security", "terminal", "web", "media", "discord"].includes(hash.toLowerCase())) {
+        showListView(false);
         document.querySelector(`[data-blog-filter="${hash.toLowerCase()}"]`)?.click();
       }
     };
