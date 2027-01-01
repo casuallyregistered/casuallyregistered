@@ -2,6 +2,25 @@
 
 const WORKSHOP_NOTES = [
   {
+    slug: "casuallystored-envelope-encryption",
+    title: "Building a local-first password vault with envelope encryption",
+    category: "Security",
+    date: "Jan 2027",
+    readTime: "4 min read",
+    banner: "assets/casuallystored-project-banner.png",
+    excerpt: "How CasuallyStored encrypts every entry with scrypt + AES-256-GCM, offline RFC 6238 2FA, and private HIBP k-Anonymity checks.",
+    body: `
+      <p>Cloud password managers are convenient, but for day-to-day local work I wanted a calm vault that runs right on <code>127.0.0.1:8775</code> with zero external accounts or telemetry.</p>
+      <h4>Envelope encryption in SQLite WAL</h4>
+      <p>CasuallyStored generates a random 256-bit Data Encryption Key (DEK) and wraps it using a salted <code>scrypt</code> Key Encryption Key (<code>N=32768, r=8, p=1</code>). Rotating your master passphrase only re-wraps the DEK — every vault item stays encrypted individually with a unique 96-bit nonce and item-bound AAD.</p>
+      <pre><code>Master Passphrase → scrypt KEK → wraps 256-bit DEK
+DEK → AES-256-GCM (unique nonce + item AAD) → SQLite WAL</code></pre>
+      <h4>Private leak checks &amp; in-memory Guard Wall</h4>
+      <p>Weak, reused, stale, and HTTP checks run purely in memory. On-demand Have I Been Pwned checks use k-Anonymity — only the first 5 SHA-1 prefix characters ever leave the machine. When the vault locks, key material and cached breach alerts are cleared from memory immediately.</p>
+      <p>Check out the <a href="https://casuallyregistered.github.io/casuallystored/" target="_blank" rel="noopener noreferrer">live showcase</a> or browse the <a href="https://github.com/casuallyregistered/casuallystored" target="_blank" rel="noopener noreferrer">source on GitHub</a>.</p>
+    `,
+  },
+  {
     slug: "shared-sqlite-wal",
     title: "Sharing one SQLite database between a Discord bot and a local dashboard",
     category: "Discord",
@@ -75,6 +94,8 @@ const SEARCH_INDEX = [
   { title: "Home · Casual User", desc: "Overview, topics, Casual Workshop, and toolkit.", kind: "Page", url: "index.html" },
   { title: "Projects", desc: "Benchmate Discord bot and workshop experiments.", kind: "Page", url: "projects.html" },
   { title: "Notes & Blog", desc: "Short notes on Discord, web internals, media, and terminal tools.", kind: "Page", url: "blog.html" },
+  { title: "CasuallyStored (Live Showcase)", desc: "Local-first encrypted password vault and Guard Wall studio for Casual Workshop.", kind: "Project", url: "https://casuallyregistered.github.io/casuallystored/" },
+  { title: "CasuallyStored (GitHub Source)", desc: "Python + AES-256-GCM + scrypt + SQLite WAL repository.", kind: "Repo", url: "https://github.com/casuallyregistered/casuallystored" },
   { title: "Benchmate (Live Showcase)", desc: "Discord bot and localhost studio dashboard for Casual Workshop.", kind: "Project", url: "https://casuallyregistered.github.io/benchmate/" },
   { title: "Benchmate (GitHub Source)", desc: "Python + discord.py + aiohttp + SQLite repository.", kind: "Repo", url: "https://github.com/casuallyregistered/benchmate" },
   ...WORKSHOP_NOTES.map((n) => ({
