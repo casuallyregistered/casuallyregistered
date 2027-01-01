@@ -14,6 +14,13 @@ A place for small software experiments and notes on how things work.
 - **Web internals** · Following a request from the browser to the server and back.
 - **Media utilities** · Working with image formats, audio files, and metadata.
 
+## Projects
+
+- **Benchmate** · Discord bot and localhost dashboard for Casual Workshop — setup wizard, AutoMod, verification, embed studio, media desk, and local SQLite backups.  
+  [Live site](https://casuallyregistered.github.io/benchmate/) · [Source](https://github.com/casuallyregistered/benchmate)
+
+![Benchmate — Casual Workshop Discord bot and local dashboard](assets/benchmate-banner.png)
+
 ## Toolkit
 
 Python and shell scripts for quick experiments, HTML and CSS for small sites, and Git to keep track of changes.
