@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Small builds, Discord tools, and experiments from casuallyregistered.">
+  <title>Projects · Casual User</title>
+  <link rel="icon" type="image/jpeg" href="assets/casual-user-portrait.jpg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;family=Manrope:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <div class="site-bar">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="index.html">
+        <img src="assets/casual-user-portrait.jpg" alt="" width="28" height="28">
+        <span>Casual User</span>
+      </a>
+      <div class="nav-right">
+        <div class="menu">
+          <a href="index.html">Home</a>
+          <a href="projects.html" aria-current="page">Projects</a>
+          <a href="blog.html">Notes</a>
+          <a href="index.html#workshop">Workshop</a>
+        </div>
+        <button type="button" class="search-trigger" data-open-search aria-label="Search site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span>
+          <kbd>/</kbd>
+        </button>
+      </div>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </div>
+
+  <main class="page">
+    <header class="page-hero sage" data-reveal>
+      <div>
+        <span class="eyebrow">Workshop builds</span>
+        <h1>Projects</h1>
+        <p class="tagline">Small, self-hosted tools built to solve real day-to-day problems without cloud bloat.</p>
+      </div>
+      <figure class="page-hero-art">
+        <img src="assets/mascot-security.webp" alt="Casual User flipping clean filter toggles">
+      </figure>
+    </header>
+
+    <section class="section-block" data-reveal>
+      <div class="filter-bar">
+        <div class="filter-pills" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-pill" data-proj-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-proj-filter="discord" aria-pressed="false">Discord</button>
+          <button type="button" class="filter-pill" data-proj-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="filter-pill" data-proj-filter="media" aria-pressed="false">Media</button>
+        </div>
+        <input type="search" class="filter-input" id="projects-search" placeholder="Filter projects…">
+      </div>
+
+      <div class="projects-grid" id="projects-list">
+        <article class="project-card wide" data-proj-cat="discord">
+          <img class="project-card-banner" src="assets/benchmate-project-banner.png" alt="Benchmate Discord bot and local studio banner">
+          <div class="project-card-head">
+            <h3>Benchmate</h3>
+            <span class="project-status">Active · Public</span>
+          </div>
+          <p>Self-hosted Discord bot and localhost control studio for Casual Workshop. Shared Python service layer powering slash commands and a local browser dashboard — guided setup wizard, AutoMod, Anti-Nuke, whitelists, button verification, embed studio, 10-file media desk, voice levels, and SQLite backups.</p>
+          <div class="project-tags">
+            <span>Python</span><span>discord.py</span><span>aiohttp</span><span>SQLite WAL</span><span>Localhost</span>
+          </div>
+          <div class="featured-actions">
+            <a class="pill-btn primary" href="https://casuallyregistered.github.io/benchmate/" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+            <a class="pill-btn" href="https://github.com/casuallyregistered/benchmate" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+            <a class="pill-btn" href="blog.html#shared-sqlite-wal">Read build note →</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-proj-cat="web">
+          <img class="project-card-banner" src="assets/welcome-wave-banner.png" alt="Casual User site illustration" loading="lazy">
+          <div class="project-card-head">
+            <h3>Casual User Site</h3>
+            <span class="project-status">Live</span>
+          </div>
+          <p>Zero-framework static profile, project directory, and workshop notes site built with pure HTML, CSS, and vanilla JavaScript — hosted on GitHub Pages.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>Vanilla JS</span><span>GitHub Pages</span>
+          </div>
+          <div class="featured-actions">
+            <a class="pill-btn" href="https://github.com/casuallyregistered/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-proj-cat="media">
+          <img class="project-card-banner" src="assets/embeds-banner.png" alt="Mascot banner kit illustration" loading="lazy">
+          <div class="project-card-head">
+            <h3>Workshop Banner &amp; Asset Kit</h3>
+            <span class="project-status sand">Included in Benchmate</span>
+          </div>
+          <p>Cohesive 3:1 Discord embed banners (both no-text and bold-text versions) and 512×512 square mascot thumbnails rendered cleanly with Pillow 2× supersampling.</p>
+          <div class="project-tags">
+            <span>Pillow</span><span>PNG / WebP</span><span>Discord Embeds</span>
+          </div>
+          <div class="featured-actions">
+            <a class="pill-btn" href="blog.html#mascot-banner-pipeline">Read pipeline note →</a>
+          </div>
+        </article>
+      </div>
+      <p id="projects-empty" style="margin-top:1rem;" hidden>No projects match your filter.</p>
+    </section>
+
+    <footer>
+      <span>Discord <code>casuallyregistered</code></span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="blog.html">Notes</a>
+        <a href="https://casuallyregistered.github.io/benchmate/">Benchmate</a>
+        <a href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Back to top">↑ Top</button>
+
+  <dialog class="editorial-modal search-modal" id="search-dialog" aria-label="Quick search">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="global-search-input" placeholder="Search notes, projects, and pages…" autocomplete="off">
+      <form method="dialog"><button class="pill-btn" type="submit">Esc</button></form>
+    </div>
+    <ul class="search-results" id="global-search-results"></ul>
+  </dialog>
+
+  <script src="site.js"></script>
+</body>
+</html>

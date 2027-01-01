@@ -3,47 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Small software experiments and notes from casuallyregistered.">
+  <meta name="description" content="Small software experiments, projects, and workshop notes from casuallyregistered.">
   <title>Casual User · casuallyregistered</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;family=Manrope:wght@400&amp;display=swap">
+  <link rel="icon" type="image/jpeg" href="assets/casual-user-portrait.jpg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;family=Manrope:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
   <div class="site-bar">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="wordmark" href="#top">Casual User</a>
-      <div class="menu">
-        <a href="#explore">Explore</a>
-        <a href="#workshop">Workshop</a>
-        <a href="#about">About</a>
+      <a class="wordmark" href="index.html">
+        <img src="assets/casual-user-portrait.jpg" alt="" width="28" height="28">
+        <span>Casual User</span>
+      </a>
+      <div class="nav-right">
+        <div class="menu">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="blog.html">Notes</a>
+          <a href="#workshop">Workshop</a>
+        </div>
+        <button type="button" class="search-trigger" data-open-search aria-label="Search site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span>
+          <kbd>/</kbd>
+        </button>
       </div>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </div>
+
   <main class="page">
-    <header class="hero">
+    <header class="hero" data-reveal>
       <div>
         <p class="handle">@casuallyregistered</p>
         <h1>Small tools.<br>Good questions.</h1>
-        <p class="tagline">Casual User explores terminal tools, browser internals, and media utilities.</p>
+        <p class="tagline">Casual User explores terminal tools, browser internals, and media utilities — sharing builds and short notes along the way.</p>
         <nav class="profile-links" aria-label="Profiles">
-          <a href="https://github.com/casuallyregistered">GitHub</a>
-          <a href="https://www.instagram.com/casuallyregistered/">Instagram</a>
-          <a href="https://www.reddit.com/user/casuallyregistered/">Reddit</a>
+          <a href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/casuallyregistered/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.reddit.com/user/casuallyregistered/" target="_blank" rel="noopener noreferrer">Reddit</a>
         </nav>
         <a class="scroll-link" href="#explore">↓ Explore the workshop</a>
       </div>
       <figure class="portrait"><img src="assets/casual-user-portrait.jpg" width="280" height="280" alt="Skeptical cartoon face in a dark hoodie"></figure>
     </header>
-    <section aria-labelledby="explore">
-      <h2 id="explore">What I explore</h2>
+
+    <section class="section-block" aria-labelledby="explore" data-reveal>
+      <div class="section-top">
+        <h2 id="explore">What I explore</h2>
+        <a class="inline-link" href="blog.html">Browse all notes →</a>
+      </div>
       <div class="cards">
-        <article><h3>Terminal tools</h3><p>Making repetitive tasks easier to run and repeat.</p></article>
-        <article><h3>Web internals</h3><p>Following a request from the browser to the server and back.</p></article>
-        <article><h3>Media utilities</h3><p>Working with image formats, audio files, and metadata.</p></article>
+        <a class="topic-card" href="blog.html#terminal">
+          <h3>Terminal tools</h3>
+          <p>Making repetitive tasks easier to run and repeat.</p>
+          <span class="topic-tag">Terminal notes →</span>
+        </a>
+        <a class="topic-card" href="blog.html#web">
+          <h3>Web internals</h3>
+          <p>Following a request from the browser to the server and back.</p>
+          <span class="topic-tag">Web notes →</span>
+        </a>
+        <a class="topic-card" href="blog.html#media">
+          <h3>Media utilities</h3>
+          <p>Working with image formats, audio files, and metadata.</p>
+          <span class="topic-tag">Media notes →</span>
+        </a>
       </div>
     </section>
-    <section id="workshop" class="workshop" aria-labelledby="workshop-title">
-      <header class="section-heading workshop-intro">
+
+    <section class="section-block" aria-labelledby="featured-heading" data-reveal>
+      <div class="section-top">
+        <h2 id="featured-heading">Featured build</h2>
+        <a class="inline-link" href="projects.html">All projects →</a>
+      </div>
+      <div class="featured-project">
+        <div class="featured-project-banner">
+          <img src="assets/benchmate-project-banner.png" alt="Benchmate — Discord bot and localhost studio banner" loading="lazy">
+        </div>
+        <div class="featured-project-copy">
+          <span class="eyebrow">Python · discord.py · aiohttp · SQLite</span>
+          <h3>Benchmate</h3>
+          <p>A self-hosted Discord bot and localhost control dashboard built for Casual Workshop — featuring guided setup, AutoMod, button verification, embed studio, a 10-file media desk, and local SQLite backups.</p>
+          <div class="featured-actions">
+            <a class="pill-btn primary" href="https://casuallyregistered.github.io/benchmate/" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+            <a class="pill-btn" href="https://github.com/casuallyregistered/benchmate" target="_blank" rel="noopener noreferrer">View source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="notes-heading" data-reveal>
+      <div class="section-top">
+        <h2 id="notes-heading">Recent workshop notes</h2>
+        <a class="inline-link" href="blog.html">Read all notes →</a>
+      </div>
+      <div class="notes-grid" id="home-recent-notes"></div>
+    </section>
+
+    <section id="workshop" class="section-block" aria-labelledby="workshop-title" data-reveal>
+      <header class="workshop-intro">
         <div>
           <h2 id="workshop-title">Casual Workshop</h2>
           <p>A Discord space to share small builds, ask for a hand, and see what others are making.</p>
@@ -69,7 +129,8 @@
         </a>
       </div>
     </section>
-    <div class="notes" id="about">
+
+    <div class="notes section-block" id="about" data-reveal>
       <section>
         <h2>Toolkit</h2>
         <p>Python and shell scripts for quick experiments, HTML and CSS for small sites, and Git to keep track of changes.</p>
@@ -79,7 +140,29 @@
         <p>Start with one task. Try it with real files. Write down how to run it and where it breaks.</p>
       </section>
     </div>
-    <footer>Discord <code>casuallyregistered</code></footer>
+
+    <footer>
+      <span>Discord <code>casuallyregistered</code></span>
+      <div class="footer-links">
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Notes</a>
+        <a href="https://casuallyregistered.github.io/benchmate/">Benchmate</a>
+        <a href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
   </main>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Back to top">↑ Top</button>
+
+  <dialog class="editorial-modal search-modal" id="search-dialog" aria-label="Quick search">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="global-search-input" placeholder="Search notes, projects, and pages…" autocomplete="off">
+      <form method="dialog"><button class="pill-btn" type="submit">Esc</button></form>
+    </div>
+    <ul class="search-results" id="global-search-results"></ul>
+  </dialog>
+
+  <script src="site.js"></script>
 </body>
 </html>
