@@ -21,6 +21,11 @@ A place for small software experiments and notes on how things work.
 
 ![Benchmate — Casual Workshop Discord bot and local dashboard](assets/benchmate-project-banner.png)
 
+- **CasuallyStored** · Local-first encrypted password vault and Guard Wall studio for Casual Workshop — `scrypt` + `AES-256-GCM` envelope encryption, offline 2FA authenticator, password generator, HIBP k-Anonymity leak checks, and encrypted `.cstore` backups.  
+  [Live site](https://casuallyregistered.github.io/casuallystored/) · [Source](https://github.com/casuallyregistered/casuallystored)
+
+![CasuallyStored — Local-first encrypted password vault and Guard Wall](assets/casuallystored-project-banner.png)
+
 ## Toolkit
 
 Python and shell scripts for quick experiments, HTML and CSS for small sites, and Git to keep track of changes.
