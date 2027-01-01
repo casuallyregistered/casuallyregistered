@@ -8,7 +8,7 @@ const WORKSHOP_NOTES = [
     date: "Jan 2027",
     readTime: "4 min read",
     thumb: "assets/note-security-thumb.png",
-    cover: "assets/casuallystored-project-banner.png",
+    cover: "assets/note-security-thumb.png",
     excerpt: "How CasuallyStored encrypts every entry with scrypt + AES-256-GCM, offline RFC 6238 2FA, and private HIBP k-Anonymity checks.",
     links: {
       heading: "CasuallyStored · Local Encrypted Vault",
@@ -47,7 +47,7 @@ python main.py</code></pre>
     date: "Jan 2027",
     readTime: "4 min read",
     thumb: "assets/note-discord-thumb.png",
-    cover: "assets/benchmate-project-banner.png",
+    cover: "assets/note-discord-thumb.png",
     excerpt: "How Benchmate keeps slash commands and browser settings in sync using SQLite WAL mode and one service layer.",
     links: {
       heading: "Benchmate · Casual Workshop Bot",
@@ -137,11 +137,74 @@ final = canvas.convert("RGB").resize((1280, 640), Image.Resampling.LANCZOS)</cod
       <p>Instead of writing the token to disk, prompt once with <code>Read-Host -AsSecureString</code>, assign it to the process environment for the current run only, and double-check <code>.gitignore</code> before every first push.</p>
       <pre><code>$sec = Read-Host "Discord bot token" -AsSecureString
 # Convert in memory for this session only — never written to disk</code></pre>
-      <ul>
+    <ul>
         <li>Always ignore <code>.env</code>, <code>data/</code>, <code>backups/</code>, <code>*.db*</code>, and <code>*.cstore</code> in <code>.gitignore</code>.</li>
         <li>Inspect <code>git status --short</code> before every initial commit.</li>
         <li>Keep local experiments and test artifacts out of public repos unless meant for contributors.</li>
       </ul>
+    `,
+  },
+  {
+    slug: "install-and-setup-guide",
+    title: "Installing and running CasuallyStored & Benchmate locally",
+    category: "Terminal",
+    date: "Jan 2027",
+    readTime: "4 min read",
+    thumb: "assets/note-install-thumb.png",
+    cover: "assets/note-install-thumb.png",
+    excerpt: "Step-by-step setup guide for cloning, installing Python dependencies, launching each localhost studio, and taking safe backups.",
+    links: {
+      heading: "Workshop Setup Hub",
+      sub: "Interactive copy-paste install commands, FAQs, and brand guide.",
+      site: "workshop.html#install",
+      repo: "https://github.com/casuallyregistered",
+    },
+    body: `
+      <p>Both <strong>CasuallyStored</strong> and <strong>Benchmate</strong> share the same lightweight Python setup — no Docker, no external database server, and no cloud account required.</p>
+      <h4>Prerequisites</h4>
+      <ul>
+        <li>Python <strong>3.11+</strong> installed and available on your <code>PATH</code>.</li>
+        <li>Git (or download the ZIP directly from GitHub).</li>
+      </ul>
+      <h4>1. Setting up CasuallyStored (127.0.0.1:8775)</h4>
+      <pre><code>git clone https://github.com/casuallyregistered/casuallystored.git
+cd casuallystored
+pip install -r requirements.txt
+python main.py</code></pre>
+      <p>On Windows you can also double-click <code>run-casuallystored.bat</code>. When the page opens, choose a master passphrase (at least 8 characters) to initialize your encrypted SQLite vault.</p>
+      <h4>2. Setting up Benchmate (127.0.0.1:8765)</h4>
+      <pre><code>git clone https://github.com/casuallyregistered/benchmate.git
+cd benchmate
+pip install -r requirements.txt
+python main.py</code></pre>
+      <p>Make sure <strong>Server Members Intent</strong> is enabled in the Discord Developer Portal so welcome greetings and button verification work properly. Enter your bot token at the masked prompt — it stays in memory only.</p>
+      <h4>3. Keeping your data safe</h4>
+      <p>Your local database lives inside <code>data/</code> and encrypted snapshots live inside <code>backups/</code>. Always keep those folders (plus <code>.env</code> and <code>*.cstore</code>) in <code>.gitignore</code> so they never leave your computer.</p>
+    `,
+  },
+  {
+    slug: "upcoming-roadmap",
+    title: "What is coming next in Casual Workshop",
+    category: "Web",
+    date: "Jan 2027",
+    readTime: "2 min read",
+    thumb: "assets/note-roadmap-thumb.png",
+    cover: "assets/note-roadmap-thumb.png",
+    excerpt: "A quick look at the browser extension, standalone Windows desktop build, and upcoming local-first tools.",
+    links: {
+      heading: "Workshop Roadmap",
+      sub: "See everything in progress inside the Workshop tab.",
+      site: "workshop.html#upcoming",
+      repo: "https://github.com/casuallyregistered/casuallystored",
+    },
+    body: `
+      <p>Both current projects are usable locally today, and a few calm companion builds are already in progress behind the scenes.</p>
+      <h4>CasuallyStored Browser Extension</h4>
+      <p>A Manifest V3 companion for Chrome, Edge, and Brave that talks directly to your unlocked local vault at <code>127.0.0.1:8775</code> — autofill, inline TOTP quick-copy, and WebAuthn passkeys with zero cloud relay. Kept out of public GitHub Pages until launch.</p>
+      <h4>CasuallyStored Windows Desktop App</h4>
+      <p>A standalone packaged desktop build so everyday Windows users can launch the vault, lock from the system tray, and restore <code>.cstore</code> backups without opening a terminal or installing Python manually.</p>
+      <h4>Benchmate &amp; future experiments</h4>
+      <p>More embed layout presets, cleaner backup inspection, and small Pillow / CLI media helpers built under the same local-first philosophy.</p>
     `,
   },
 ];
@@ -150,6 +213,11 @@ const SEARCH_INDEX = [
   { title: "Home · Casual User", desc: "Overview, topics, Casual Workshop, and toolkit.", kind: "Page", url: "index.html" },
   { title: "Projects", desc: "Benchmate Discord bot and workshop experiments.", kind: "Page", url: "projects.html" },
   { title: "Notes & Blog", desc: "Short notes on Discord, web internals, media, and terminal tools.", kind: "Page", url: "blog.html" },
+  { title: "Privacy Policy", desc: "Local-first privacy policy for Microsoft Store, browser extensions & Casual Workshop apps.", kind: "Legal", url: "privacy.html" },
+  { title: "FAQ & Support", desc: "Answers on encryption, backups, setup, HIBP checks, and troubleshooting.", kind: "Support", url: "faq.html" },
+  { title: "Workshop Hub", desc: "Setup & install guides, upcoming roadmap, mascots, brand colors, and FAQ.", kind: "Page", url: "workshop.html" },
+  { title: "Setup & Install Guide", desc: "Copy-paste commands to run CasuallyStored and Benchmate locally.", kind: "Guide", url: "workshop.html#install" },
+  { title: "Upcoming Roadmap", desc: "Browser extension, Windows desktop build, and planned tools.", kind: "Roadmap", url: "workshop.html#upcoming" },
   { title: "CasuallyStored (Live Showcase)", desc: "Local-first encrypted password vault and Guard Wall studio for Casual Workshop.", kind: "Project", url: "https://casuallyregistered.github.io/casuallystored/" },
   { title: "CasuallyStored (GitHub Source)", desc: "Python + AES-256-GCM + scrypt + SQLite WAL repository.", kind: "Repo", url: "https://github.com/casuallyregistered/casuallystored" },
   { title: "Benchmate (Live Showcase)", desc: "Discord bot and localhost studio dashboard for Casual Workshop.", kind: "Project", url: "https://casuallyregistered.github.io/benchmate/" },
@@ -165,14 +233,16 @@ const SEARCH_INDEX = [
 (function initSite() {
   document.documentElement.classList.add("js-ready");
 
-  // 1. Scroll progress bar + floating Back-to-Top pill
+  // 1. Scroll progress bar + subtle header shadow + floating Back-to-Top pill
   const progressBar = document.querySelector(".scroll-progress");
+  const siteBar = document.querySelector(".site-bar");
   const backTop = document.getElementById("back-top");
   const onScroll = () => {
     const doc = document.documentElement;
     const max = Math.max(1, doc.scrollHeight - window.innerHeight);
     const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
     if (progressBar) progressBar.style.width = `${pct}%`;
+    if (siteBar) siteBar.classList.toggle("is-scrolled", window.scrollY > 18);
     if (backTop) backTop.classList.toggle("visible", window.scrollY > 360);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -318,6 +388,24 @@ const SEARCH_INDEX = [
       const cover = document.getElementById("article-cover");
       if (cover) { cover.src = note.cover || note.thumb; cover.alt = note.title; }
       document.getElementById("article-content").innerHTML = note.body;
+      document.querySelectorAll("#article-content pre").forEach((pre) => {
+        const code = pre.querySelector("code");
+        if (!code || pre.querySelector(".pre-copy-btn")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pre-copy-btn";
+        btn.textContent = "Copy";
+        btn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent.trim());
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+          } catch {
+            btn.textContent = "Select";
+          }
+        };
+        pre.appendChild(btn);
+      });
 
       const linksCard = document.getElementById("article-links-card");
       if (linksCard) {
@@ -396,6 +484,25 @@ const SEARCH_INDEX = [
     if (blogSearch) blogSearch.oninput = renderBlog;
     if (backBtn) backBtn.onclick = () => showListView(true);
 
+    const copyNoteBtn = document.getElementById("btn-copy-note-link");
+    if (copyNoteBtn) {
+      copyNoteBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          copyNoteBtn.textContent = "Copied link";
+          setTimeout(() => { copyNoteBtn.textContent = "Copy link"; }, 1600);
+        } catch {
+          copyNoteBtn.textContent = "Copy URL bar";
+        }
+      };
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !articleView.hidden && !document.getElementById("search-dialog")?.open) {
+        showListView(true);
+      }
+    });
+
     renderBlog();
     const handleBlogHash = () => {
       const hash = location.hash.replace(/^#/, "");
@@ -412,5 +519,38 @@ const SEARCH_INDEX = [
     };
     handleBlogHash();
     window.addEventListener("hashchange", handleBlogHash);
+  }
+
+  // 7. Workshop Hub Page: Interactive Tabs + Copy Buttons
+  const wsTabs = document.querySelectorAll("[data-ws-tab]");
+  if (wsTabs.length) {
+    const wsPanels = document.querySelectorAll("[data-ws-panel]");
+    const setWsTab = (key, push = false) => {
+      const valid = Array.from(wsTabs).some((t) => t.dataset.wsTab === key);
+      const target = valid ? key : "install";
+      wsTabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.wsTab === target)));
+      wsPanels.forEach((p) => { p.hidden = p.dataset.wsPanel !== target; });
+      if (push) history.replaceState(null, "", `#${target}`);
+    };
+    wsTabs.forEach((t) => {
+      t.onclick = () => setWsTab(t.dataset.wsTab, true);
+    });
+    const hashTab = location.hash.replace(/^#/, "").toLowerCase();
+    if (hashTab) setWsTab(hashTab, false);
+    window.addEventListener("hashchange", () => setWsTab(location.hash.replace(/^#/, "").toLowerCase(), false));
+
+    document.querySelectorAll("[data-copy-cmd]").forEach((btn) => {
+      btn.onclick = async () => {
+        const el = document.getElementById(btn.dataset.copyCmd);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+        } catch {
+          btn.textContent = "Select";
+        }
+      };
+    });
   }
 })();
