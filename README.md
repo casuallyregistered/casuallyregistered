@@ -19,7 +19,7 @@ A place for small software experiments and notes on how things work.
 - **Benchmate** · Discord bot and localhost dashboard for Casual Workshop — setup wizard, AutoMod, verification, embed studio, media desk, and local SQLite backups.  
   [Live site](https://casuallyregistered.github.io/benchmate/) · [Source](https://github.com/casuallyregistered/benchmate)
 
-![Benchmate — Casual Workshop Discord bot and local dashboard](assets/benchmate-banner.png)
+![Benchmate — Casual Workshop Discord bot and local dashboard](assets/benchmate-project-banner.png)
 
 ## Toolkit
 
