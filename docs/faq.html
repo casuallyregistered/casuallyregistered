@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Frequently asked questions and support information for CasuallyStored, Benchmate, and Casual Workshop.">
+  <title>FAQ &amp; Support · Casual Workshop</title>
+  <link rel="icon" type="image/jpeg" href="assets/casual-user-portrait.jpg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;family=Manrope:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <div class="site-bar">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="index.html">
+        <img src="assets/casual-user-portrait.jpg" alt="" width="28" height="28">
+        <span>Casual User</span>
+      </a>
+      <div class="nav-right">
+        <div class="menu">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="blog.html">Notes</a>
+          <a href="workshop.html">Workshop</a>
+        </div>
+        <button type="button" class="search-trigger" data-open-search aria-label="Search site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span>
+          <kbd>/</kbd>
+        </button>
+      </div>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </div>
+
+  <main class="page">
+    <header class="page-hero lavender" data-reveal>
+      <div>
+        <span class="eyebrow">Help &amp; support</span>
+        <h1>FAQ &amp; Support</h1>
+        <p class="tagline">Quick answers about local storage, encryption, backups, setup, and publishing details for Casual Workshop apps.</p>
+      </div>
+      <figure class="page-hero-art">
+        <img src="assets/mascot-embed.webp" alt="Casual User holding a note card">
+      </figure>
+    </header>
+
+    <section class="section-block faq-wrap" data-reveal>
+      <div class="faq-group">
+        <h2>General &amp; Privacy</h2>
+
+        <details class="faq-item" open>
+          <summary>Where is my data stored?</summary>
+          <p>All data stays locally on your own device inside SQLite WAL files in the project's <code>data/</code> folder. Nothing is synced to a cloud server operated by us.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do you collect analytics, telemetry, or crash reports?</summary>
+          <p>No. Our apps and static websites contain zero ads, zero tracking pixels, and zero background telemetry. See our full <a class="inline-link" href="privacy.html">Privacy Policy →</a>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why do the apps run on <code>127.0.0.1</code> instead of a public website?</summary>
+          <p>Binding strictly to the local loopback address avoids exposed ports, OAuth setups, hosting fees, and third-party access to private credentials or Discord server logs.</p>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>CasuallyStored</h2>
+
+        <details class="faq-item">
+          <summary>How is my vault encrypted?</summary>
+          <p>CasuallyStored uses envelope encryption: a random 256-bit Data Encryption Key (DEK) is wrapped by a salted <code>scrypt</code> Key Encryption Key (<code>N=32768, r=8, p=1</code>). Every entry is encrypted individually with <code>AES-256-GCM</code>, a unique 96-bit nonce, and item-bound AAD.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What happens if I forget my master passphrase?</summary>
+          <p>Because there is no cloud account or backdoor recovery server, a forgotten master passphrase cannot be reset. Always keep a strong passphrase you remember and maintain an encrypted <code>.cstore</code> backup with a passphrase you store safely.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does the Have I Been Pwned leak check stay private?</summary>
+          <p>It only runs when you click <strong>Check Leaked Passwords</strong> and uses k-Anonymity — only the first 5 characters of a SHA-1 password hash are sent. Suffix matching happens locally in memory, and cached alert results are wiped when the vault locks.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I back up or restore my vault?</summary>
+          <p>Inside <strong>Backups &amp; Import</strong>, create a password-protected <code>.cstore</code> archive (saved locally in <code>backups/</code> and downloaded). To restore, choose that file and enter its backup passphrase.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where are the browser extension and Windows desktop app?</summary>
+          <p>Both are currently being prepared for release. Check the <a class="inline-link" href="workshop.html#upcoming">Workshop Upcoming tab →</a> or the live countdown on the <a class="inline-link" href="https://casuallyregistered.github.io/casuallystored/#underground" target="_blank" rel="noopener noreferrer">CasuallyStored site ↗</a>.</p>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>Benchmate &amp; Setup</h2>
+
+        <details class="faq-item">
+          <summary>Which Python version do I need?</summary>
+          <p>Python <strong>3.11+</strong> is recommended for both CasuallyStored and Benchmate. See step-by-step copy-paste commands inside <a class="inline-link" href="workshop.html#install">Workshop Setup &amp; Install →</a>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which Discord intent does Benchmate need?</summary>
+          <p>Enable <strong>Server Members Intent</strong> in the Discord Developer Portal so welcome messages and button verification work properly. Your bot token is prompted securely in memory on startup.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I report a bug or ask for help?</summary>
+          <p>Open an issue on the project's GitHub repository (<a class="inline-link" href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">github.com/casuallyregistered</a>) or reach out on Discord as <code>casuallyregistered</code>.</p>
+        </details>
+      </div>
+
+      <article class="ws-tip-card">
+        <strong>Need the store-review Privacy Policy URL?</strong>
+        <p>Use <a class="inline-link" href="privacy.html"><code>https://casuallyregistered.github.io/casuallyregistered/privacy.html</code></a> when submitting apps to the Microsoft Store, Chrome Web Store, or other directories.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>Discord <code>casuallyregistered</code></span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Notes</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Back to top">↑ Top</button>
+
+  <dialog class="editorial-modal search-modal" id="search-dialog" aria-label="Quick search">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="global-search-input" placeholder="Search notes, projects, and pages…" autocomplete="off">
+      <form method="dialog"><button class="pill-btn" type="submit">Esc</button></form>
+    </div>
+    <ul class="search-results" id="global-search-results"></ul>
+  </dialog>
+
+  <script src="site.js"></script>
+</body>
+</html>
