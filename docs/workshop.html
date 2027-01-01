@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Casual Workshop hub — setup guides, install steps, upcoming builds, mascot identity, and privacy notes.">
+  <title>Workshop · Casual User</title>
+  <link rel="icon" type="image/jpeg" href="assets/casual-user-portrait.jpg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;family=Manrope:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <div class="site-bar">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="index.html">
+        <img src="assets/casual-user-portrait.jpg" alt="" width="28" height="28">
+        <span>Casual User</span>
+      </a>
+      <div class="nav-right">
+        <div class="menu">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="blog.html">Notes</a>
+          <a href="workshop.html" aria-current="page">Workshop</a>
+        </div>
+        <button type="button" class="search-trigger" data-open-search aria-label="Search site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span>
+          <kbd>/</kbd>
+        </button>
+      </div>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </div>
+
+  <main class="page">
+    <header class="page-hero apricot" data-reveal>
+      <div>
+        <span class="eyebrow">Casual Workshop hub</span>
+        <h1>Workshop</h1>
+        <p class="tagline">Install guides, upcoming releases, brand guidelines, and quick answers for every local-first tool.</p>
+      </div>
+      <figure class="page-hero-art">
+        <img src="assets/mascot-at-laptop.webp" alt="Casual User beside a warm laptop">
+      </figure>
+    </header>
+
+    <section class="section-block" data-reveal>
+      <div class="filter-bar">
+        <div class="filter-pills" role="tablist" aria-label="Workshop sections">
+          <button type="button" class="filter-pill" role="tab" data-ws-tab="install" aria-pressed="true">Setup &amp; Install</button>
+          <button type="button" class="filter-pill" role="tab" data-ws-tab="upcoming" aria-pressed="false">Upcoming</button>
+          <button type="button" class="filter-pill" role="tab" data-ws-tab="brand" aria-pressed="false">Mascots &amp; Brand</button>
+          <button type="button" class="filter-pill" role="tab" data-ws-tab="faq" aria-pressed="false">Privacy &amp; FAQ</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SETUP & INSTALL -->
+      <div class="ws-panel" data-ws-panel="install">
+        <div class="ws-grid-2">
+          <article class="ws-card">
+            <div class="note-meta"><span class="note-cat">CasuallyStored</span><span>127.0.0.1:8775</span></div>
+            <h3>Install &amp; launch password vault</h3>
+            <p class="ws-desc">Requires Python 3.11+ on Windows, macOS, or Linux. No external database or cloud account needed.</p>
+            <ol class="ws-steps">
+              <li>Clone or download the repository from GitHub.</li>
+              <li>Install Python dependencies inside the project folder.</li>
+              <li>Run <code>python main.py</code> (or double-click <code>run-casuallystored.bat</code> on Windows).</li>
+              <li>Open <code>http://127.0.0.1:8775</code> and create a master passphrase (8+ chars).</li>
+            </ol>
+            <div class="ws-cmd">
+              <div class="ws-cmd-head">
+                <span>terminal</span>
+                <button type="button" class="pill-btn ws-copy" data-copy-cmd="ws-cmd-cs">Copy</button>
+              </div>
+              <code id="ws-cmd-cs">git clone https://github.com/casuallyregistered/casuallystored.git
+cd casuallystored
+pip install -r requirements.txt
+python main.py</code>
+            </div>
+            <div class="pill-actions">
+              <a class="pill-btn soft-primary" href="https://casuallyregistered.github.io/casuallystored/" target="_blank" rel="noopener noreferrer"><span>Live site</span><span class="arr">↗</span></a>
+              <a class="pill-btn" href="blog.html#casuallystored-envelope-encryption">Architecture →</a>
+            </div>
+          </article>
+
+          <article class="ws-card">
+            <div class="note-meta"><span class="note-cat">Benchmate</span><span>127.0.0.1:8765</span></div>
+            <h3>Install &amp; launch Discord studio</h3>
+            <p class="ws-desc">Runs your Discord bot and localhost control dashboard together against one SQLite WAL database.</p>
+            <ol class="ws-steps">
+              <li>Create a bot in the Discord Developer Portal and copy its token.</li>
+              <li>Enable <strong>Server Members Intent</strong> for welcome and verification flows.</li>
+              <li>Install dependencies and copy <code>.env.example</code> if using env vars.</li>
+              <li>Launch <code>python main.py</code> and enter your token securely in memory.</li>
+            </ol>
+            <div class="ws-cmd">
+              <div class="ws-cmd-head">
+                <span>terminal</span>
+                <button type="button" class="pill-btn ws-copy" data-copy-cmd="ws-cmd-bm">Copy</button>
+              </div>
+              <code id="ws-cmd-bm">git clone https://github.com/casuallyregistered/benchmate.git
+cd benchmate
+pip install -r requirements.txt
+python main.py</code>
+            </div>
+            <div class="pill-actions">
+              <a class="pill-btn soft-primary" href="https://casuallyregistered.github.io/benchmate/" target="_blank" rel="noopener noreferrer"><span>Live site</span><span class="arr">↗</span></a>
+              <a class="pill-btn" href="blog.html#shared-sqlite-wal">Architecture →</a>
+            </div>
+          </article>
+        </div>
+
+        <article class="ws-tip-card">
+          <strong>Backup &amp; safety tip</strong>
+          <p>Keep local folders like <code>data/</code>, <code>backups/</code>, <code>*.db*</code>, <code>*.cstore</code>, and <code>.env</code> out of Git. Export an encrypted <code>.cstore</code> snapshot from CasuallyStored after adding important logins.</p>
+        </article>
+      </div>
+
+      <!-- TAB 2: UPCOMING -->
+      <div class="ws-panel" data-ws-panel="upcoming" hidden>
+        <div class="ws-grid-2">
+          <article class="ws-card is-lavender">
+            <div class="note-meta"><span class="note-cat">Underground</span><span>Coming soon</span></div>
+            <h3>CasuallyStored Browser Extension</h3>
+            <p class="ws-desc">Manifest V3 companion for Chrome, Edge, and Brave. Talks strictly to your unlocked local vault at <code>127.0.0.1:8775</code> with zero cloud relay.</p>
+            <ul class="ws-bullets">
+              <li>One-click login autofill and inline TOTP quick-copy</li>
+              <li>Local WebAuthn passkey bridge with origin-checked CSRF pairing</li>
+              <li>Intentionally excluded from public GitHub Pages until release</li>
+            </ul>
+          </article>
+
+          <article class="ws-card is-sage">
+            <div class="note-meta"><span class="note-cat">Packaging</span><span>Coming soon</span></div>
+            <h3>CasuallyStored Windows Desktop App</h3>
+            <p class="ws-desc">Standalone Windows build designed for calm everyday use — no manual terminal window or Python environment required.</p>
+            <ul class="ws-bullets">
+              <li>Single-click launcher with local SQLite vault &amp; backup folder</li>
+              <li>System-tray quick lock and instant vault wake shortcut</li>
+              <li>Full compatibility with existing <code>.cstore</code> encrypted archives</li>
+            </ul>
+          </article>
+
+          <article class="ws-card is-sand">
+            <div class="note-meta"><span class="note-cat">Benchmate</span><span>Planned</span></div>
+            <h3>New Studio Presets &amp; Templates</h3>
+            <p class="ws-desc">Extra embed layout presets, scheduled announcement helpers, and cleaner backup inspection inside the localhost dashboard.</p>
+          </article>
+
+          <article class="ws-card">
+            <div class="note-meta"><span class="note-cat">Workshop</span><span>Exploring</span></div>
+            <h3>Small Local Media &amp; CLI Tools</h3>
+            <p class="ws-desc">Focused Python &amp; Pillow utilities for batch image resizing, banner generation, metadata inspection, and repeatable terminal workflows.</p>
+          </article>
+        </div>
+
+        <article class="ws-tip-card">
+          <strong>Want to read the full plan?</strong>
+          <p>Check the <a class="inline-link" href="blog.html#upcoming-roadmap">Upcoming roadmap note →</a> or track the fixed drop countdown on the <a class="inline-link" href="https://casuallyregistered.github.io/casuallystored/#underground" target="_blank" rel="noopener noreferrer">CasuallyStored site ↗</a>.</p>
+        </article>
+      </div>
+
+      <!-- TAB 3: MASCOTS & BRAND -->
+      <div class="ws-panel" data-ws-panel="brand" hidden>
+        <div class="mascot-grid" style="margin-bottom:1.25rem;">
+          <article class="mascot">
+            <img src="assets/casual-workshop-avatar.webp" width="384" height="384" loading="lazy" alt="Casual User in a charcoal hoodie">
+            <div>
+              <h3>Casual User</h3>
+              <p>Main profile, personal site, and <strong>CasuallyStored</strong>. Plain dark charcoal hoodie with two white drawstrings — no pencil, no wrench patch.</p>
+            </div>
+          </article>
+          <a class="mascot mascot-link" href="https://casuallyregistered.github.io/benchmate/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/benchmate-avatar.webp" width="384" height="384" loading="lazy" alt="Benchmate in a hood with a pencil and wrench patch">
+            <div class="mascot-copy">
+              <h3>Benchmate</h3>
+              <p>Discord bot and dashboard <strong>only</strong>. Dark hoodie with orange pencil tucked in the hood and stitched terracotta wrench patch.</p>
+            </div>
+            <span class="mascot-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <article class="ws-card">
+          <div class="note-meta"><span class="note-cat">Palette</span><span>Shared across all sites</span></div>
+          <h3>Calm warm workshop colors</h3>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#faf7f1"><span>#faf7f1</span><small>Cream</small></div>
+            <div class="swatch" style="background:#f1e8da"><span>#f1e8da</span><small>Sand</small></div>
+            <div class="swatch" style="background:#f4d9c4"><span>#f4d9c4</span><small>Apricot</small></div>
+            <div class="swatch" style="background:#dce7d7"><span>#dce7d7</span><small>Sage</small></div>
+            <div class="swatch" style="background:#e7def0"><span>#e7def0</span><small>Lavender</small></div>
+            <div class="swatch is-dark" style="background:#9a4b2d"><span>#9a4b2d</span><small>Terracotta</small></div>
+          </div>
+          <p class="ws-desc" style="margin-top:.85rem;">Typography: <code>Manrope 400/500</code> for calm readable copy and <code>Geist Mono</code> for labels, eyebrows, and code.</p>
+        </article>
+      </div>
+
+      <!-- TAB 4: PRIVACY & FAQ -->
+      <div class="ws-panel" data-ws-panel="faq" hidden>
+        <div class="ws-grid-2">
+          <article class="ws-card">
+            <h3>Where does my data live?</h3>
+            <p class="ws-desc">Everything stays on your own computer inside local SQLite WAL files. Neither CasuallyStored nor Benchmate uses external cloud databases, analytics scripts, or telemetry.</p>
+          </article>
+          <article class="ws-card">
+            <h3>How does Have I Been Pwned work privately?</h3>
+            <p class="ws-desc">CasuallyStored uses k-Anonymity — only the first 5 characters of a SHA-1 password hash are sent when you trigger a scan. Your actual password never leaves your machine.</p>
+          </article>
+          <article class="ws-card">
+            <h3>Why localhost instead of a hosted website?</h3>
+            <p class="ws-desc">Binding strictly to <code>127.0.0.1</code> eliminates exposed ports, monthly hosting costs, OAuth setup, and third-party access to private credentials or server logs.</p>
+          </article>
+          <article class="ws-card">
+            <h3>How do I restore a CasuallyStored backup?</h3>
+            <p class="ws-desc">Open <strong>Backups &amp; Import</strong> inside the local studio, choose your encrypted <code>.cstore</code> file, and enter its backup passphrase to restore straight into SQLite.</p>
+          </article>
+        </div>
+        <article class="ws-tip-card">
+          <strong>Full legal &amp; support pages</strong>
+          <p>Read the complete store-ready <a class="inline-link" href="privacy.html">Privacy Policy →</a> or browse the expandable <a class="inline-link" href="faq.html">FAQ &amp; Support page →</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Discord <code>casuallyregistered</code></span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Notes</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Back to top">↑ Top</button>
+
+  <dialog class="editorial-modal search-modal" id="search-dialog" aria-label="Quick search">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="global-search-input" placeholder="Search notes, projects, and pages…" autocomplete="off">
+      <form method="dialog"><button class="pill-btn" type="submit">Esc</button></form>
+    </div>
+    <ul class="search-results" id="global-search-results"></ul>
+  </dialog>
+
+  <script src="site.js"></script>
+</body>
+</html>
