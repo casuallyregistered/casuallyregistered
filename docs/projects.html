@@ -49,6 +49,7 @@
       <div class="filter-bar">
         <div class="filter-pills" role="group" aria-label="Filter projects">
           <button type="button" class="filter-pill" data-proj-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-proj-filter="security" aria-pressed="false">Security</button>
           <button type="button" class="filter-pill" data-proj-filter="discord" aria-pressed="false">Discord</button>
           <button type="button" class="filter-pill" data-proj-filter="web" aria-pressed="false">Web</button>
           <button type="button" class="filter-pill" data-proj-filter="media" aria-pressed="false">Media</button>
@@ -57,6 +58,23 @@
       </div>
 
       <div class="projects-grid" id="projects-list">
+        <article class="project-card wide" data-proj-cat="security">
+          <img class="project-card-banner" src="assets/casuallystored-project-banner.png" alt="CasuallyStored local encrypted password vault and Guard Wall banner">
+          <div class="project-card-head">
+            <h3>CasuallyStored</h3>
+            <span class="project-status">Active · Public</span>
+          </div>
+          <p>Local-first encrypted password vault and Guard Wall studio for Casual Workshop. Envelope encryption with salted scrypt + AES-256-GCM, offline RFC 6238 2FA authenticator, CSPRNG password generator, k-Anonymity HIBP leak checks, in-memory auto-lock, and encrypted <code>.cstore</code> backups.</p>
+          <div class="project-tags">
+            <span>Python</span><span>AES-256-GCM</span><span>scrypt</span><span>SQLite WAL</span><span>2FA TOTP</span>
+          </div>
+          <div class="featured-actions">
+            <a class="pill-btn primary" href="https://casuallyregistered.github.io/casuallystored/" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+            <a class="pill-btn" href="https://github.com/casuallyregistered/casuallystored" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+            <a class="pill-btn" href="blog.html#casuallystored-envelope-encryption">Read build note →</a>
+          </div>
+        </article>
+
         <article class="project-card wide" data-proj-cat="discord">
           <img class="project-card-banner" src="assets/benchmate-project-banner.png" alt="Benchmate Discord bot and local studio banner">
           <div class="project-card-head">
@@ -113,6 +131,7 @@
         <a href="index.html">Home</a>
         <a href="blog.html">Notes</a>
         <a href="https://casuallyregistered.github.io/benchmate/">Benchmate</a>
+        <a href="https://casuallyregistered.github.io/casuallystored/">CasuallyStored</a>
         <a href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </footer>
