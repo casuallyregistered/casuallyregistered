@@ -34,32 +34,55 @@
   </div>
 
   <main class="page">
-    <header class="page-hero lavender" data-reveal>
-      <div>
-        <span class="eyebrow">Workshop log</span>
-        <h1>Notes &amp; Blog</h1>
-        <p class="tagline">Short write-ups on how things work, how to run them locally, and where they break.</p>
-      </div>
-      <figure class="page-hero-art">
-        <img src="assets/mascot-embed.webp" alt="Casual User holding a note card">
-      </figure>
-    </header>
-
-    <section class="section-block" data-reveal>
-      <div class="filter-bar">
-        <div class="filter-pills" role="group" aria-label="Filter notes by topic">
-          <button type="button" class="filter-pill" data-blog-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-pill" data-blog-filter="security" aria-pressed="false">Security</button>
-          <button type="button" class="filter-pill" data-blog-filter="discord" aria-pressed="false">Discord</button>
-          <button type="button" class="filter-pill" data-blog-filter="web" aria-pressed="false">Web</button>
-          <button type="button" class="filter-pill" data-blog-filter="media" aria-pressed="false">Media</button>
-          <button type="button" class="filter-pill" data-blog-filter="terminal" aria-pressed="false">Terminal</button>
+    <!-- LIST VIEW (shown by default on blog.html) -->
+    <div id="blog-list-view">
+      <header class="page-hero lavender" data-reveal>
+        <div>
+          <span class="eyebrow">Workshop log</span>
+          <h1>Notes &amp; Blog</h1>
+          <p class="tagline">Short write-ups on how things work, how to run them locally, and where they break.</p>
         </div>
-        <input type="search" class="filter-input" id="blog-search" placeholder="Search notes…">
+        <figure class="page-hero-art">
+          <img src="assets/mascot-embed.webp" alt="Casual User holding a note card">
+        </figure>
+      </header>
+
+      <section class="section-block" data-reveal>
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Filter notes by topic">
+            <button type="button" class="filter-pill" data-blog-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-blog-filter="security" aria-pressed="false">Security</button>
+            <button type="button" class="filter-pill" data-blog-filter="discord" aria-pressed="false">Discord</button>
+            <button type="button" class="filter-pill" data-blog-filter="web" aria-pressed="false">Web</button>
+            <button type="button" class="filter-pill" data-blog-filter="media" aria-pressed="false">Media</button>
+            <button type="button" class="filter-pill" data-blog-filter="terminal" aria-pressed="false">Terminal</button>
+          </div>
+          <input type="search" class="filter-input" id="blog-search" placeholder="Search notes…">
+        </div>
+
+        <div class="notes-grid" id="blog-notes-grid"></div>
+      </section>
+    </div>
+
+    <!-- FULL-PAGE ARTICLE VIEW (shown when a note is opened via #slug) -->
+    <article id="note-article-view" class="article-view" hidden>
+      <div class="article-topbar">
+        <button type="button" class="pill-btn" id="btn-back-to-notes">← Back to all notes</button>
+        <span class="eyebrow" id="article-meta" style="margin:0;">Note</span>
       </div>
 
-      <div class="notes-grid" id="blog-notes-grid"></div>
-    </section>
+      <img class="article-cover" id="article-cover" src="" alt="">
+
+      <div class="article-prose">
+        <h1 id="article-title"></h1>
+        <p class="article-lead" id="article-excerpt"></p>
+        <div id="article-content" class="reader-body"></div>
+
+        <div id="article-links-card" class="article-links-card" hidden></div>
+
+        <nav class="article-nav" id="article-nav" aria-label="More workshop notes"></nav>
+      </div>
+    </article>
 
     <footer>
       <span>Discord <code>casuallyregistered</code></span>
@@ -74,19 +97,6 @@
   </main>
 
   <button type="button" class="back-top" id="back-top" aria-label="Back to top">↑ Top</button>
-
-  <!-- Distraction-free Note Reader Dialog -->
-  <dialog class="editorial-modal" id="note-reader-dialog" aria-labelledby="reader-title">
-    <div class="modal-head">
-      <span class="eyebrow" id="reader-meta" style="margin:0;">Note</span>
-      <form method="dialog"><button class="pill-btn" type="submit">Close</button></form>
-    </div>
-    <div class="modal-body reader-body">
-      <img class="reader-cover" id="reader-cover" src="" alt="">
-      <h2 id="reader-title"></h2>
-      <div id="reader-content"></div>
-    </div>
-  </dialog>
 
   <dialog class="editorial-modal search-modal" id="search-dialog" aria-label="Quick search">
     <div class="search-input-wrap">
