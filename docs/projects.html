@@ -21,7 +21,7 @@
           <a href="index.html">Home</a>
           <a href="projects.html" aria-current="page">Projects</a>
           <a href="blog.html">Notes</a>
-          <a href="index.html#workshop">Workshop</a>
+          <a href="workshop.html">Workshop</a>
         </div>
         <button type="button" class="search-trigger" data-open-search aria-label="Search site">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -57,68 +57,56 @@
         <input type="search" class="filter-input" id="projects-search" placeholder="Filter projects…">
       </div>
 
-      <div class="projects-grid" id="projects-list">
-        <article class="project-card wide" data-proj-cat="security">
-          <img class="project-card-banner" src="assets/casuallystored-project-banner.png" alt="CasuallyStored local encrypted password vault and Guard Wall banner">
-          <div class="project-card-head">
-            <h3>CasuallyStored</h3>
-            <span class="project-status">Active · Public</span>
-          </div>
-          <p>Local-first encrypted password vault and Guard Wall studio for Casual Workshop. Envelope encryption with salted scrypt + AES-256-GCM, offline RFC 6238 2FA authenticator, CSPRNG password generator, k-Anonymity HIBP leak checks, in-memory auto-lock, and encrypted <code>.cstore</code> backups.</p>
-          <div class="project-tags">
-            <span>Python</span><span>AES-256-GCM</span><span>scrypt</span><span>SQLite WAL</span><span>2FA TOTP</span>
-          </div>
-          <div class="featured-actions">
-            <a class="pill-btn primary" href="https://casuallyregistered.github.io/casuallystored/" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
-            <a class="pill-btn" href="https://github.com/casuallyregistered/casuallystored" target="_blank" rel="noopener noreferrer">GitHub repo</a>
-            <a class="pill-btn" href="blog.html#casuallystored-envelope-encryption">Read build note →</a>
+      <div class="projects-grid projects-clean-grid" id="projects-list">
+        <article class="project-tile" data-proj-cat="security">
+          <a class="project-tile-media" href="https://casuallyregistered.github.io/casuallystored/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/note-security-thumb.png" alt="CasuallyStored vault safe illustration" loading="lazy">
+          </a>
+          <div class="note-meta"><span class="note-cat">Security</span><span>Active · Public</span></div>
+          <h3>CasuallyStored</h3>
+          <p>Local-first encrypted password vault and Guard Wall studio — scrypt + AES-256-GCM, offline 2FA, HIBP checks, and <code>.cstore</code> backups.</p>
+          <div class="pill-actions">
+            <a class="pill-btn soft-primary" href="https://casuallyregistered.github.io/casuallystored/" target="_blank" rel="noopener noreferrer"><span>Live site</span><span class="arr">↗</span></a>
+            <a class="pill-btn" href="https://github.com/casuallyregistered/casuallystored" target="_blank" rel="noopener noreferrer">Source</a>
+            <a class="pill-btn quiet" href="blog.html#casuallystored-envelope-encryption">Note →</a>
           </div>
         </article>
 
-        <article class="project-card wide" data-proj-cat="discord">
-          <img class="project-card-banner" src="assets/benchmate-project-banner.png" alt="Benchmate Discord bot and local studio banner">
-          <div class="project-card-head">
-            <h3>Benchmate</h3>
-            <span class="project-status">Active · Public</span>
-          </div>
-          <p>Self-hosted Discord bot and localhost control studio for Casual Workshop. Shared Python service layer powering slash commands and a local browser dashboard — guided setup wizard, AutoMod, Anti-Nuke, whitelists, button verification, embed studio, 10-file media desk, voice levels, and SQLite backups.</p>
-          <div class="project-tags">
-            <span>Python</span><span>discord.py</span><span>aiohttp</span><span>SQLite WAL</span><span>Localhost</span>
-          </div>
-          <div class="featured-actions">
-            <a class="pill-btn primary" href="https://casuallyregistered.github.io/benchmate/" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
-            <a class="pill-btn" href="https://github.com/casuallyregistered/benchmate" target="_blank" rel="noopener noreferrer">GitHub repo</a>
-            <a class="pill-btn" href="blog.html#shared-sqlite-wal">Read build note →</a>
+        <article class="project-tile" data-proj-cat="discord">
+          <a class="project-tile-media" href="https://casuallyregistered.github.io/benchmate/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/note-discord-thumb.png" alt="Benchmate local studio illustration" loading="lazy">
+          </a>
+          <div class="note-meta"><span class="note-cat">Discord</span><span>Active · Public</span></div>
+          <h3>Benchmate</h3>
+          <p>Self-hosted Discord bot and localhost control dashboard — setup wizard, AutoMod, verification, embed studio, and SQLite backups.</p>
+          <div class="pill-actions">
+            <a class="pill-btn soft-primary" href="https://casuallyregistered.github.io/benchmate/" target="_blank" rel="noopener noreferrer"><span>Live site</span><span class="arr">↗</span></a>
+            <a class="pill-btn" href="https://github.com/casuallyregistered/benchmate" target="_blank" rel="noopener noreferrer">Source</a>
+            <a class="pill-btn quiet" href="blog.html#shared-sqlite-wal">Note →</a>
           </div>
         </article>
 
-        <article class="project-card" data-proj-cat="web">
-          <img class="project-card-banner" src="assets/welcome-wave-banner.png" alt="Casual User site illustration" loading="lazy">
-          <div class="project-card-head">
-            <h3>Casual User Site</h3>
-            <span class="project-status">Live</span>
-          </div>
-          <p>Zero-framework static profile, project directory, and workshop notes site built with pure HTML, CSS, and vanilla JavaScript — hosted on GitHub Pages.</p>
-          <div class="project-tags">
-            <span>HTML</span><span>CSS</span><span>Vanilla JS</span><span>GitHub Pages</span>
-          </div>
-          <div class="featured-actions">
-            <a class="pill-btn" href="https://github.com/casuallyregistered/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+        <article class="project-tile" data-proj-cat="web">
+          <a class="project-tile-media" href="https://casuallyregistered.github.io/casuallyregistered/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/welcome-wave-banner.png" alt="Casual User site illustration" loading="lazy">
+          </a>
+          <div class="note-meta"><span class="note-cat">Web</span><span>Live</span></div>
+          <h3>Casual User Site</h3>
+          <p>Zero-framework static profile, project directory, and workshop notes site built with pure HTML, CSS, and vanilla JavaScript.</p>
+          <div class="pill-actions">
+            <a class="pill-btn soft-primary" href="https://github.com/casuallyregistered/casuallyregistered" target="_blank" rel="noopener noreferrer"><span>GitHub repo</span><span class="arr">↗</span></a>
           </div>
         </article>
 
-        <article class="project-card" data-proj-cat="media">
-          <img class="project-card-banner" src="assets/embeds-banner.png" alt="Mascot banner kit illustration" loading="lazy">
-          <div class="project-card-head">
-            <h3>Workshop Banner &amp; Asset Kit</h3>
-            <span class="project-status sand">Included in Benchmate</span>
-          </div>
-          <p>Cohesive 3:1 Discord embed banners (both no-text and bold-text versions) and 512×512 square mascot thumbnails rendered cleanly with Pillow 2× supersampling.</p>
-          <div class="project-tags">
-            <span>Pillow</span><span>PNG / WebP</span><span>Discord Embeds</span>
-          </div>
-          <div class="featured-actions">
-            <a class="pill-btn" href="blog.html#mascot-banner-pipeline">Read pipeline note →</a>
+        <article class="project-tile" data-proj-cat="media">
+          <a class="project-tile-media" href="blog.html#mascot-banner-pipeline">
+            <img src="assets/embeds-banner.png" alt="Mascot banner kit illustration" loading="lazy">
+          </a>
+          <div class="note-meta"><span class="note-cat">Media</span><span>Asset kit</span></div>
+          <h3>Workshop Asset Kit</h3>
+          <p>Cohesive 3:1 Discord embed banners (clean and text variants) and 512×512 mascot thumbnails rendered with Pillow 2× supersampling.</p>
+          <div class="pill-actions">
+            <a class="pill-btn soft-primary" href="blog.html#mascot-banner-pipeline"><span>Read note</span><span class="arr">→</span></a>
           </div>
         </article>
       </div>
@@ -130,8 +118,9 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="blog.html">Notes</a>
-        <a href="https://casuallyregistered.github.io/benchmate/">Benchmate</a>
-        <a href="https://casuallyregistered.github.io/casuallystored/">CasuallyStored</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
         <a href="https://github.com/casuallyregistered" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </footer>
